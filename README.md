@@ -1,30 +1,22 @@
-# Creative Studio Lab 0.1
+# Creative Studio Lab v0.2
+CODE QUEST — Emoji ve Reklam Fabrikası. Harici kütüphane, ücretli API veya sunucu gerektirmez.
 
-İlk teknik prototip. Emoji ve reklam tasarımı, yerel arşiv, dışa aktarım ve paylaşım testleri. Ücretli API yok. Google Sheets, Apps Script ve ntfy bu sürüme bağlanmadı.
+## Mevcut GitHub Pages kurulumunu güncelleme
+Önce uygulamadan JSON yedeği indir. Bu klasördeki index.html, sw.js ve README.md dosyalarını mevcut deponun ana dizinine yükle (aynı isimli dosyaları değiştir). Diğer dört dosya önceki sürümle aynıdır. Commit changes sonrası Actions yayın sonucunu kontrol et. Sayfayı yenile; eski sürüm görülürse Ctrl+F5 yap. Tarayıcı site verilerini temizleme; yerel arşivi silebilir. Aynı alan adı ve IndexedDB adı korunmuştur.
 
-## GitHub Pages ile yayınlama
-1. GitHub hesabında `creative-studio-lab` adlı yeni bir Public repository oluştur.
-2. ZIP'i aç; içindeki dosyaları depo köküne yükle (index.html doğrudan kökte olsun).
-3. Settings > Pages > Build and deployment > Source: Deploy from a branch > main > / (root) > Save.
-4. Pages ekranında gösterilen HTTPS adresini Android Chrome'da aç. Normal sekme kullan; gizli sekme kullanma.
-5. İlk açılıştan sonra test panelindeki sonuçları incele.
+## v0.2 yenilikleri
+- Uzun saç çizimi yeniden yapıldı: iç beyaz çene konturu kaldırıldı; saç uçları çenenin aşağısına uzatıldı. Uzun dalgalı, küt, topuz eklendi.
+- Altı mimik, göz rengi, dört aksesuar. Altı farklı ifade içeren WebP ZIP paketi.
+- Hazır katmanlar: karakter/slogan veya marka/fotoğraf/slogan. Seçili katmanı sürükle; yatay/dikey konum, ölçek ve dönüş ayarları mevcut. Ok tuşlarıyla da taşı. Serbest katman ekleme/silme ve sıra değiştirme henüz yok.
+- Geri al / ileri al (40 geçmiş durumu; yakın zamanlı metin ve sürgü değişiklikleri gruplanabilir). Ctrl+Z / Ctrl+Y, metin alanı dışında.
+- Lüks, pop ve minimal reklam şablonları.
+- v1 JSON yedeklerini içe aktarma desteği; yeni yedek formatı v2. Eski IndexedDB kayıtları varsayılan yeni ayarlarla açılır. Geri yükleme yeni kopyalar oluşturur.
+- Service Worker önbellek sürümü güncellendi.
 
-## Cihaz test sırası
-- Emoji: saç/rengi, ifade, gözlük ve Türkçe yazıyı değiştir.
-- PNG indir: galeri/dosya yöneticisinde aç; şeffaflık görüntüleyiciye göre farklı görünebilir.
-- WebP indir: 512 x 512, en fazla 100.000 bayt hedefi.
-- 3'lü ZIP indir, içinden WebP dosyalarını çıkar. Bu bir otomatik WhatsApp kurulum paketi değildir.
-- Paylaş / WhatsApp: sistem paylaşım ekranı geliyorsa WhatsApp'ı seç. Dosya paylaşımı desteklenmezse PNG indirilir. Görsel paylaşımı ile sticker kütüphanesine ekleme farklıdır.
-- WhatsApp'ın kendi sticker oluşturucusunda kaydedilen PNG veya destekleniyorsa WebP dosyasını seç ve sohbet içinde dene.
-- Cihaza kaydet; sayfayı yenile ve arşivden aç. JSON yedek indir, tekrar yükle (yeni kopyalar eklenir).
-- Reklam modunda ürün fotoğrafı yükle, marka ve slogan değiştir, PNG/WebP indir ve kaydet.
-- HTTPS üzerinde PWA/Service Worker kayıt sonucunu kontrol et. Tarayıcı menüsünden ana ekrana eklemeyi dene. İlk yükleme tamamlandıktan sonra uçak modunda uygulamayı tekrar aç.
-- Testleri çalıştır > Test raporunu kopyala. WhatsApp ve çevrimdışı sonuçlarını ayrıca not et.
+## Test
+1. Uzun düz/dalgalı saç, gözlük ve mimikleri dene; otomatik uzun saç geometrisi testine bak.
+2. Katmanı taşı, döndür, büyüt; geri/ileri al. PNG ve WebP indir; 6'lı ZIP'i aç.
+3. Reklam şablonlarını değiştir; fotoğraf yükle ve taşı. Kaydet, sayfayı yenile, aç. Eski JSON yedeğini geri yükle.
+4. Android/iOS paylaşımı ve WhatsApp içinden sticker oluşturma; çevrimdışı yeniden açma. ZIP bir WhatsApp kurulum paketi değildir.
 
-## Sınırlar
-Yerel kayıtlar tarayıcıya ve site adresine bağlıdır. Tarayıcı verisi temizlenirse silinebilir. JSON yedek kişisel fotoğrafları içerir; herkese açık GitHub deposuna yükleme. Gerçek cihazda WhatsApp paylaşımı, PWA kurulumu, IndexedDB ve WebP uyumluluğu doğrulanmalıdır. Otomatik WhatsApp sticker kurulumu yok. Henüz katmanlı sürükle-bırak editör, bulut senkronizasyonu veya hesap yönetimi yok.
-
-## Dosyalar
-index.html: tek sayfa, CSS + JavaScript dahil; sw.js: çevrimdışı önbellek; manifest.webmanifest ve icon dosyaları: PWA kurulumu.
-
-Geliştirme kontrolü: JavaScript sözdizimi ve bağımsız ZIP üreticisi (CRC32, UTF-8) test edildi. Tarayıcı navigasyonu ortam kısıtlaması nedeniyle test edilemedi.
+Geliştirme ortamında tarayıcıya HTML doğrudan verilerek çizim, PNG alfa, WebP boyut, uzun saç piksel kontrolü, sürükleme, ölçek, geri/ileri alma, fotoğraf yükleme, ZIP üretimi ve eski tasarım şeması kontrolü yapıldı. Yerel sunucu erişimi engelli olduğundan gerçek HTTPS, IndexedDB, Service Worker ve WhatsApp entegrasyonu yeniden doğrulanmalıdır.
