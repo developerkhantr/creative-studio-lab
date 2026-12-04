@@ -23,3 +23,12 @@ Node sözdizimi ve Chromium içerik yüklemesi: önceki piksel/şema testleri, a
 
 ## Önceki sürümler
 v0.7: sekmeli çalışma alanı, yakınlaştırma, çoklu taşıma, katman sıralama, çizim, damlalık, kişisel şablon. v0.6: görsel karakter seçimi, fotoğraflı sticker, yaratıcı şablonlar/dekorasyon. v0.5: aile karakter arşivi ve yerel arka plan silme. v0.4: seçim çerçevesi, kırpma, dört reklam oranı. v0.3: serbest katmanlar, otomatik taslak ve güncelleme. Önceki statik özellikler korunur.
+
+## v0.9 — Dublaj stüdyosu
+- Dublaj sekmesinde mevcut tasarımdan sahne oluştur; en fazla 6 sahne ve toplam 60 saniye. Sahne başına 1–20 saniye. Sıralama, silme, mevcut tasarımı sahneye uygulama ve sahneyi editöre açma.
+- Mikrofon kaydı (kullanıcı izni, 20 sn otomatik durdurma) veya ses yükleme (3 MB, 120 sn, tarayıcı çözücüsünün desteklediği biçimler). Ses dalgası, başlangıç/bitiş kırpması, sahne adı, konuşan adı, altyazı. Tek ses kanalı/sahne; ayrı ayrı sahneler ile karşılıklı konuşma yapılabilir.
+- Ana çizgi avatar ses seviyesine göre ağzını açar/kapatır; gerçek fonem eşleme değildir. Ek karakterler, fotoğraflar ve reklamlar bu mimik özelliğini kullanmaz. Önceki animasyon hareketi sahne içinde devam eder.
+- Film oranları 720×720, 720×1280, 1280×720. Gerçek zamanlı sesli WebM: tarayıcı Web Audio + Canvas captureStream + MediaRecorder. İptal edilebilir. Üretimde sekmeyi açık tut. MP4 yok; WhatsApp kabulü cihazda denenmeli.
+- Dublaj verisi mevcut tasarım/JSON yedeği içinde yerel olarak saklanır. Dublaj başına 18 MiB JSON karakter sınırı; büyük fotoğraflar veya kayıtlar bu sınıra takılabilir. 50 MB mevcut yedek içe aktarma sınırı devam eder. Düzenli yedek al.
+- Otomatik kontrol: sahne şeması ve toplam süre, ses seviyesi ve kırpma, sahne geçişi/altyazı, video API desteği (manuel). Gerçek mikrofon ve PWA/IndexedDB/WhatsApp doğrulaması yayınlanan HTTPS sürümünde yapılmalı.
+- Geliştirme testi: Chromium'da iki sahneli 2 sn önizleme ve yüklenen WAV ile WebM dışa aktarıldı; ffprobe VP9 720×720 ve Opus 48 kHz doğruladı. Ses seviyesi sıfırdan farklı. Yerel HTTP erişimi ortam tarafından engellendi; gerçek kalıcı kayıt, mikrofon ve PWA doğrulanmadı.
