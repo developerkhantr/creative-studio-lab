@@ -1,3 +1,22 @@
+# Creative Studio Lab v0.6 — Yaratıcı araçlar
+
+## Güncelleme
+Mevcut GitHub Pages deposunun ana dizininde `index.html`, `sw.js` ve `README.md` dosyalarını değiştir. Önce mevcut tasarımı arşive kaydet ve JSON yedeği al. Site verilerini silme. Yeni sürüm bekliyorsa sürüm kontrolü / yeni sürümü yükle düğmelerini kullan. Tam pakette 7 dosya var.
+
+## Yeni özellikler
+- Dokuz kategoride gerçek karakter çizimlerinden oluşturulan görsel seçenekler; eski ayrıntı ayarları korunur.
+- Fotoğraftan sticker sihirbazı: yerel yükleme, isteğe bağlı yuvarlak kırpma, beyaz alfa çerçevesi, düzenlenebilir yazı. Arka plan silme, aktarım sonrası görsel katmanı üzerinden yapılır. Fotoğraflı stickerlar tek tek dışa aktarılır; otomatik mimik paketi görünür avatara özgüdür.
+- Beş düzenlenebilir şablon: caps/meme (1:1; + Görsel ile kendi fotoğrafını ekle), aile karikatürü (iki örnek karakter ve iki balon), mizahi reklam, aile ödülü, hikâye afişi. Şablon yeni tasarım başlatır; onay ister, geri alınabilir.
+- Beş dekorasyon (patlama, parıltılar, altın çerçeve, ödül rozeti, kalpler) ve üç düzenlenebilir balon tipi. Dekorasyonlar ayrı görsel katmanı; renkleri görsel üzerinde sabittir. Balon tipi, yazı ve renk değiştirilebilir.
+- Serbest tuval seçeneği, önceki 20 ek katman sınırı, eski kayıtların doğrulama biçimi ve IndexedDB anahtarları korunur. v0.6 kayıtlarında yeni balon tipi ve boş tuval seçeneği bulunabilir; bunları eski uygulama sürümüne geri yüklemek garanti edilmez.
+- Otomatik test panosunda yaratıcı şablon, dekorasyon ve görsel seçim kontrolleri.
+
+## Test durumu
+Chromium'a HTML içeriği yüklenerek gerçek çizim, görsel seçme, beş şablon, iki dekorasyon, fotoğraf yükleme/yuvarlak kırpma, 512×512 şeffaf çıktı ve şablonlar arası geri al/ileri al test edildi. JS hatası görülmedi. Yerel HTTP ve dosya URL'leri ortam politikasıyla engellendi; HTTPS, IndexedDB, Service Worker, paylaşım API'si ve mobil/WhatsApp testleri gerçek yayın üzerinde yeniden yapılmalı. Fotoğraflar ve tasarımlar sunucuya yüklenmez; ücretli API yok. Fotoğraf arka planı otomatik yapay zekâ ile kaldırılmaz. WhatsApp'a otomatik paket kurma yok.
+
+
+## Önceki sürüm özellikleri (v0.5)
+
 # Creative Studio v0.5
 
 Mevcut GitHub deposunda index.html, sw.js, README.md dosyalarını değiştirin. Önce v0.2 JSON yedeği alın. Yeni sürüm bekliyorsa Sürüm kontrolü > Yeni sürümü yükle. v0.2 den geçişte eski sekmeleri kapatıp tekrar açmak gerekebilir. Site verilerini silmeyin.
